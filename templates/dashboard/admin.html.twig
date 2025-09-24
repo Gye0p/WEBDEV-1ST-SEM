@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+   {% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('dashboard_styles') }}
+{% endblock %}
+
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="admin-header">
+        <h2>Welcome, {{ user.username }}</h2>
+        <p>Admin Dashboard</p>
+    </div>
+    <div class="dashboard-cards">
+        <div class="dashboard-card card-users fade-in-up">
+            <div class="card-icon">
+                <i class="fas fa-users"></i>
+            </div>
+            <h3>Users</h3>
+            <p>Manage all staff and customers</p>
+            <a href="{{ path('admin_users') }}" class="card-btn">Go</a>
+        </div>
+        <div class="dashboard-card card-reports fade-in-up">
+            <div class="card-icon">
+                <i class="fas fa-chart-line"></i>
+            </div>
+            <h3>Reports</h3>
+            <p>View sales and inventory analytics</p>
+            <a href="{{ path('admin_reports') }}" class="card-btn">Go</a>
+        </div>
+        <div class="dashboard-card card-settings fade-in-up">
+            <div class="card-icon">
+                <i class="fas fa-cog"></i>
+            </div>
+            <h3>Settings</h3>
+            <p>System configurations</p>
+            <a href="{{ path('settings_index') }}" class="card-btn">Go</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

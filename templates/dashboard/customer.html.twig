@@ -1,0 +1,42 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Customer Dashboard{% endblock %}
+{% block stylesheets %}
+    {{ parent() }}
+    {{ encore_entry_link_tags('dashboard_styles') }}
+{% endblock %}
+
+{% block body %}
+<div class="container">
+    <div class="admin-header">
+        <h2>Welcome, {{ user.username }}</h2>
+        <p>Customer Dashboard</p>
+    </div>
+    <div class="dashboard-cards">
+        <div class="dashboard-card card-orders fade-in-up">
+            <div class="card-icon">
+                <i class="fas fa-shopping-basket"></i>
+            </div>
+            <h3>My Orders</h3>
+            <p>View your order history & upcoming reservations</p>
+            <a href="{{ path('reservations') }}" class="card-btn">Go</a>
+        </div>
+        <div class="dashboard-card card-analytics fade-in-up">
+            <div class="card-icon">
+                <i class="fas fa-seedling"></i>
+            </div>
+            <h3>Bouquet Suggestions</h3>
+            <p>Get occasion-based recommendations</p>
+            <a href="{{ path('suggestions') }}" class="card-btn">Go</a>
+        </div>
+        <div class="dashboard-card card-reports fade-in-up">
+            <div class="card-icon">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <h3>Flower Care Tips</h3>
+            <p><em>Receive automatic tips for your flowers</em></p>
+            <a href="{{ path('care_tips') }}" class="card-btn">Go</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,43 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Staff Dashboard{% endblock %}
+{% block stylesheets %}
+<div class="container">
+    <div class="admin-header">
+        <h2>Welcome, {{ user.username }}</h2>
+        <p>Staff Dashboard</p>
+    </div>
+    <div class="dashboard-cards">
+        <div class="dashboard-card card-inventory fade-in-up">
+            <div class="card-icon">
+                <i class="fas fa-box"></i>
+            </div>
+            <h3>Inventory</h3>
+            <p>Manage product stock & freshness</p>
+            <a href="{{ path('admin_products') }}" class="card-btn">Go</a>
+        </div>
+        <div class="dashboard-card card-reservations fade-in-up">
+            <div class="card-icon">
+                <i class="fas fa-calendar-check"></i>
+            </div>
+            <h3>Reservations</h3>
+            <p>View, confirm, or adjust reservations</p>
+            <a href="{{ path('staff_reservations') }}" class="card-btn">Go</a>
+        </div>
+        <div class="dashboard-card card-suppliers fade-in-up">
+            <div class="card-icon">
+                <i class="fas fa-truck"></i>
+            </div>
+            <h3>Suppliers</h3>
+            <p>Contact suppliers & track stock alerts</p>
+            <a href="{{ path('admin_suppliers') }}" class="card-btn">Go</a>
+        </div>
+    </div>
+</div>
+            <h3>Suppliers</h3>
+            <p>Contact suppliers & track stock alerts</p>
+            <a href="{{ path('admin_suppliers') }}" class="card-btn">Go</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

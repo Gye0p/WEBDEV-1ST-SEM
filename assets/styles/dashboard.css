@@ -1,0 +1,384 @@
+:root {
+    --fresh-green: #4CAF50;
+    --fresh-green-light: #66BB6A;
+    --bloom-pink: #E91E63;
+    --soft-beige: #F5F5DC;
+    --charcoal-gray: #333333;
+    --white: #FFFFFF;
+    --light-gray: #f0f0f0;
+    --text-muted: #666;
+    
+    /* Additional accent colors for cards */
+    --orange-accent: #FF9800;
+    --blue-accent: #2196F3;
+    --purple-accent: #9C27B0;
+    --red-accent: #FF5722;
+    --yellow-accent: #FFC107;
+    
+    /* Typography */
+    --font-heading: 'Poppins', sans-serif;
+    --font-body: 'Roboto', sans-serif;
+    
+    /* Spacing */
+    --border-radius-sm: 12px;
+    --border-radius-md: 16px;
+    --border-radius-lg: 20px;
+    --shadow-light: 0 4px 20px rgba(76, 175, 80, 0.15);
+    --shadow-card: 0 8px 32px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 12px 40px rgba(0, 0, 0, 0.12);
+}
+
+/* ========================================
+   Admin Header Styles
+   ======================================== */
+.admin-header {
+    background: linear-gradient(135deg, var(--fresh-green) 0%, var(--fresh-green-light) 100%);
+    color: var(--white);
+    padding: 2rem 0;
+    margin-bottom: 2rem;
+    border-radius: 0 0 var(--border-radius-lg) var(--border-radius-lg);
+    box-shadow: var(--shadow-light);
+}
+
+.admin-header h2 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    margin: 0;
+    font-size: 2rem;
+}
+
+.admin-header p {
+    margin: 0.5rem 0 0 0;
+    opacity: 0.9;
+    font-size: 1.1rem;
+    font-family: var(--font-body);
+}
+
+/* ========================================
+   Dashboard Cards Grid
+   ======================================== */
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.5rem;
+    margin: 2rem 0;
+}
+
+.dashboard-card {
+    background: var(--white);
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    box-shadow: var(--shadow-card);
+    transition: all 0.3s ease;
+    border: 1px solid var(--light-gray);
+    position: relative;
+    overflow: hidden;
+}
+
+.dashboard-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--card-color);
+    border-radius: var(--border-radius-lg) var(--border-radius-lg) 0 0;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+/* ========================================
+   Card Content Styles
+   ======================================== */
+.card-icon {
+    width: 60px;
+    height: 60px;
+    border-radius: 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 1rem;
+    color: var(--white);
+    font-size: 1.5rem;
+    background: var(--card-color);
+    transition: transform 0.3s ease;
+}
+
+.dashboard-card:hover .card-icon {
+    transform: scale(1.1);
+}
+
+.dashboard-card h3 {
+    font-family: var(--font-heading);
+    font-weight: 600;
+    color: var(--charcoal-gray);
+    margin: 0 0 0.5rem 0;
+    font-size: 1.3rem;
+}
+
+.dashboard-card p {
+    color: var(--text-muted);
+    margin: 0 0 1.5rem 0;
+    line-height: 1.5;
+    font-family: var(--font-body);
+}
+
+/* ========================================
+   Card Button Styles
+   ======================================== */
+.card-btn {
+    background: var(--card-color);
+    color: var(--white);
+    padding: 0.75rem 1.5rem;
+    border-radius: var(--border-radius-sm);
+    text-decoration: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+}
+
+.card-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    text-decoration: none;
+    color: var(--white);
+    filter: brightness(1.1);
+}
+
+.card-btn:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* ========================================
+   Card Color Variants
+   ======================================== */
+.card-users {
+    --card-color: var(--fresh-green);
+}
+
+.card-reservations {
+    --card-color: var(--purple-accent);
+}
+
+.card-inventory {
+    --card-color: var(--blue-accent);
+}
+
+.card-suppliers {
+    --card-color: var(--red-accent);
+}
+
+.card-reports {
+    --card-color: var(--bloom-pink);
+}
+
+.card-settings {
+    --card-color: var(--orange-accent);
+}
+
+.card-orders {
+    --card-color: var(--yellow-accent);
+}
+
+.card-analytics {
+    --card-color: var(--purple-accent);
+}
+
+/* ========================================
+   Layout Container
+   ======================================== */
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1rem;
+}
+
+/* ========================================
+   Stats Cards (for quick metrics)
+   ======================================== */
+.stats-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.stat-card {
+    background: var(--white);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-md);
+    box-shadow: var(--shadow-card);
+    text-align: center;
+    border-left: 4px solid var(--fresh-green);
+}
+
+.stat-number {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--charcoal-gray);
+    font-family: var(--font-heading);
+    margin: 0;
+}
+
+.stat-label {
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin: 0.5rem 0 0 0;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+/* ========================================
+   Quick Actions Section
+   ======================================== */
+.quick-actions {
+    background: var(--soft-beige);
+    padding: 1.5rem;
+    border-radius: var(--border-radius-lg);
+    margin: 2rem 0;
+}
+
+.quick-actions h3 {
+    font-family: var(--font-heading);
+    color: var(--charcoal-gray);
+    margin: 0 0 1rem 0;
+}
+
+.quick-actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 1rem;
+}
+
+.quick-action-btn {
+    background: var(--white);
+    padding: 1rem;
+    border-radius: var(--border-radius-sm);
+    text-decoration: none;
+    color: var(--charcoal-gray);
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 1px solid var(--light-gray);
+}
+
+.quick-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-card);
+    text-decoration: none;
+    color: var(--fresh-green);
+}
+
+/* ========================================
+   Responsive Design
+   ======================================== */
+@media (max-width: 768px) {
+    .dashboard-cards {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+    
+    .admin-header {
+        padding: 1.5rem 0;
+    }
+    
+    .admin-header h2 {
+        font-size: 1.5rem;
+    }
+    
+    .dashboard-card {
+        padding: 1.5rem;
+    }
+    
+    .stats-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .quick-actions-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 0 0.5rem;
+    }
+    
+    .stats-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .quick-actions-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .dashboard-card {
+        padding: 1rem;
+    }
+    
+    .card-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.2rem;
+    }
+}
+
+/* ========================================
+   Animation Utilities
+   ======================================== */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+.dashboard-card:nth-child(1) { animation-delay: 0.1s; }
+.dashboard-card:nth-child(2) { animation-delay: 0.2s; }
+.dashboard-card:nth-child(3) { animation-delay: 0.3s; }
+.dashboard-card:nth-child(4) { animation-delay: 0.4s; }
+.dashboard-card:nth-child(5) { animation-delay: 0.5s; }
+.dashboard-card:nth-child(6) { animation-delay: 0.6s; }
+
+/* ========================================
+   Loading States
+   ======================================== */
+.loading-card {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.loading-card::after {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 20px;
+    height: 20px;
+    margin: -10px 0 0 -10px;
+    border: 2px solid var(--light-gray);
+    border-top: 2px solid var(--fresh-green);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}

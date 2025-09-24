@@ -3,3 +3,31 @@ controllers:
         path: ../src/Controller/
         namespace: App\Controller
     type: attribute
+
+home:
+    path: /
+    controller: App\Controller\DashboardController::home
+
+dashboard:
+    path: /dashboard
+    controller: App\Controller\DashboardController::index
+
+login:
+    path: /login
+    controller: App\Controller\SecurityController::login
+
+inventory_index:
+    path: /inventory
+    controller: App\Controller\InventoryController::index
+
+reservations_index:
+    path: /reservations
+    controller: App\Controller\ReservationController::index
+
+suppliers_index:
+    path: /suppliers
+    controller: App\Controller\SupplierController::index
+
+settings_index:
+    path: /settings
+    controller: App\Controller\SettingsController::index
